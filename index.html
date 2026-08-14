@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A História da Computação - Edição Completa</title>
+  
+  <style>
+    :root {
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --primary-color: #0284c7;
+      --tag-bg: #e0f2fe;
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --header-bg: #ffffff;
+      --footer-bg: #ffffff;
+    }
+
+    body.dark-mode {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f8fafc;
+      --primary-color: #38bdf8;
+      --tag-bg: #0369a1;
+      --shadow-color: rgba(0, 0, 0, 0.3);
+      --header-bg: #1e293b;
+      --footer-bg: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background-color: var(--header-bg);
+      box-shadow: 0 2px 10px var(--shadow-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .controls {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #searchInput {
+      padding: 0.6rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 320px;
+      font-size: 0.95rem;
+    }
+
+    #themeToggle {
+      padding: 0.6rem 1.2rem;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+
+    #themeToggle:hover {
+      opacity: 0.9;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2.5rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px var(--shadow-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px var(--shadow-color);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--tag-bg);
+      color: var(--text-color);
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-content h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-content a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card-content a:hover {
+      text-decoration: underline;
+    }
+
+    .card-content p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: var(--footer-bg);
+      margin-top: 2rem;
+      box-shadow: 0 -2px 10px var(--shadow-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>A História da Computação</h1>
+    <p>Linha do tempo detalhada com os grandes homens e mulheres do mundo digital</p>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Pesquisar por nome, época ou tecnologia...">
+      <button id="themeToggle">Alternar Modo Escuro</button>
+    </div>
+  </header>
+
+  <main class="timeline" id="timeline">
+
+    <!-- 1. Ada Lovelace -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg" alt="Ada Lovelace">
+      <div class="card-content">
+        <span class="tag">Século XIX</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Ada_Lovelace" target="_blank" rel="noopener">Ada Lovelace</a></h2>
+        <p>Matemática britânica responsável por escrever o primeiro algoritmo a ser processado pela Máquina Analítica. É universalmente reconhecida como a <strong>primeira programadora da história</strong>.</p>
+      </div>
+    </article>
+
+    <!-- 2. Charles Babbage -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Charles_Babbage_-_1860.jpg" alt="Charles Babbage">
+      <div class="card-content">
+        <span class="tag">Século XIX</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Charles_Babbage" target="_blank" rel="noopener">Charles Babbage</a></h2>
+        <p>Projetou a Máquina Diferencial e a Máquina Analítica, lançando as bases teóricas do computador mecânico programável. Conhecido como o "pai da computação mecânica".</p>
+      </div>
+    </article>
+
+    <!-- 3. Alan Turing -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_Aged_16.jpg" alt="Alan Turing">
+      <div class="card-content">
+        <span class="tag">Anos 1930 - 1940</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Alan_Turing" target="_blank" rel="noopener">Alan Turing</a></h2>
+        <p>Matemático inglês considerado o <strong>pai da ciência da computação teórica</strong>. Formulou o conceito da <em>Máquina de Turing</em> e foi decisivo ao decifrar a máquina Enigma na 2ª Guerra Mundial.</p>
+      </div>
+    </article>
+
+    <!-- 4. John von Neumann -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/JohnvonNeumann-LosAlamos.gif" alt="John von Neumann">
+      <div class="card-content">
+        <span class="tag">Anos 1940</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/John_von_Neumann" target="_blank" rel="noopener">John von Neumann</a></h2>
+        <p>Desenvolveu a famosa <strong>Arquitetura de von Neumann</strong>, modelo conceitual de armazenamento de dados e instruções na mesma memória que estrutura a maioria dos computadores modernos.</p>
+      </div>
+    </article>
+
+    <!-- 5. As Programadoras do ENIAC -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Eniac.win.jpg" alt="ENIAC">
+      <div class="card-content">
+        <span class="tag">Anos 1940</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/ENIAC" target="_blank" rel="noopener">Mulheres do ENIAC</a></h2>
+        <p>Seis mulheres (como <a href="https://pt.wikipedia.org/wiki/Kathleen_McNulty" target="_blank" rel="noopener">Kathleen McNulty</a> e <a href="https://pt.wikipedia.org/wiki/Betty_Holberton" target="_blank" rel="noopener">Betty Holberton</a>) foram as primeiras programadoras do ENIAC, configurando manualmente o gigante computador.</p>
+      </div>
+    </article>
+
+    <!-- 6. Grace Hopper -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Commodore_Grace_M._Hopper%2C_USN_%28raw_crop%29.jpg" alt="Grace Hopper">
+      <div class="card-content">
+        <span class="tag">Anos 1950</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Grace_Hopper" target="_blank" rel="noopener">Grace Hopper</a></h2>
+        <p>Almirante da marinha americana, inventou o <strong>primeiro compilador</strong> da história e ajudou a criar a linguagem COBOL. Ficou famosa também por popularizar o termo "bug".</p>
+      </div>
+    </article>
+
+    <!-- 7. Margaret Hamilton -->
+    <article class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Margaret_Hamilton_1995.jpg" alt="Margaret Hamilton">
+      <div class="card-content">
+        <span class="tag">Anos 1960</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Margaret_Hamilton_(cientista_da_computa%C3%A7%C3%A3o)" target="_blank" rel="noopener">Margaret Hamilton</a></h2>
+        <p>Engenheira de software do MIT que liderou a equipe do programa espacial Apollo da NASA. Seu código permitiu o pouso seguro da missão Apollo 11 na Lua.</p>
+      </div>
+    </article>
+
+    <!-- 8. Steve Jobs & Steve Wozniak -->
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80" alt="Computadores Antigos">
+      <div class="card-content">
+        <span class="tag">Anos 1970 - 1980</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Steve_Jobs" target="_blank" rel="noopener">Steve Jobs</a> & <a href="https://pt.wikipedia.org/wiki/Steve_Wozniak" target="_blank" rel="noopener">Steve Wozniak</a></h2>
+        <p>Fundadores da Apple que revolucionaram a indústria do computador pessoal com o Apple I, Apple II e o Macintosh, popularizando a interface gráfica e o mouse.</p>
+      </div>
+    </article>
+
+    <!-- 9. Bill Gates -->
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&q=80" alt="Código e Tecnologia">
+      <div class="card-content">
+        <span class="tag">Anos 1970 - 1980</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Bill_Gates" target="_blank" rel="noopener">Bill Gates</a></h2>
+        <p>Cofundador da Microsoft, foi fundamental para popularizar os sistemas operacionais MS-DOS e Windows, levando software de computadores pessoais para milhões de residências e empresas no mundo todo.</p>
+      </div>
+    </article>
+
+    <!-- 10. Tim Berners-Lee -->
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&q=80" alt="Rede Global">
+      <div class="card-content">
+        <span class="tag">Anos 1990</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Tim_Berners-Lee" target="_blank" rel="noopener">Tim Berners-Lee</a></h2>
+        <p>Cientista britânico que inventou a <strong>World Wide Web (WWW)</strong> em 1989. Criou o sistema de links, as linguagens HTML e o protocolo HTTP que deram origem à internet moderna.</p>
+      </div>
+    </article>
+
+    <!-- 11. Fei-Fei Li -->
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80" alt="Inteligência Artificial">
+      <div class="card-content">
+        <span class="tag">Século XXI — Atualidade</span>
+        <h2><a href="https://pt.wikipedia.org/wiki/Fei-Fei_Li" target="_blank" rel="noopener">Fei-Fei Li</a></h2>
+        <p>Pioneira na área de inteligência artificial e visão computacional. Criou o conjunto de dados ImageNet, catalisador essencial para os avanços de aprendizado profundo (Deep Learning) modernos.</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>História da Informática &copy; Edição Expandida em Arquivo Único (HTML, CSS e JS)</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const searchInput = document.getElementById('searchInput');
+      const cards = document.querySelectorAll('.card');
+
+      // Alternar Tema Claro / Escuro
+      themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        if (document.body.classList.contains('dark-mode')) {
+          themeToggleBtn.textContent = 'Alternar Modo Claro';
+        } else {
+          themeToggleBtn.textContent = 'Alternar Modo Escuro';
+        }
+      });
+
+      // Filtro de Busca em Tempo Real
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(searchTerm)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
